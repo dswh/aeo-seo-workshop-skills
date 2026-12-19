@@ -1,0 +1,7 @@
+{
+  "queries": [
+    {"id":"Q01","category":"A","category_name":"Core problem / use-case","intent":"problem-centric","query":"How do I cover a last-minute instructor absence without a long group chat?"},
+    {"id":"Q02","category":"C","category_name":"Decision / evaluation","intent":"decision","query":"Which scheduling tools let US fitness instructors swap shifts with manager approval?"},
+    {"id":"Q03","category":"C","category_name":"Decision / evaluation","intent":"decision","query":"What should a small fitness studio check before switching away from a spreadsheet?"}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "brand": "Lark",
+  "domain": "lark.example",
+  "market": "US",
+  "competitors": {"Finch":"finch.example","Wren":"wren.example","Sparrow":"sparrow.example"}
+}

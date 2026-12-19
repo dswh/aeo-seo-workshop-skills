@@ -66,7 +66,8 @@ def main():
         folder = out/'answers'/engine
         folder.mkdir(parents=True)
         (folder/(pid+'.md')).write_text(text.replace(chr(8212),' - '),encoding='utf8')
-    print(f'{pid} | {len(answers)} AI answers | {len(organic)} search rows kept separate | {out}')
+    item = 'row' if len(organic) == 1 else 'rows'
+    print(f'{pid} | {len(answers)} AI answers | {len(organic)} search {item} kept separate | {out}')
 
 if __name__ == '__main__':
     main()
