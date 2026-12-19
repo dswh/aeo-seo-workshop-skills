@@ -19,6 +19,7 @@ for f in entries:
 for f in [*skills.rglob('*.py'),*Path(root/'scripts').glob('*.py')]:
     compile(f.read_bytes(),str(f),'exec')
 run('-I',skills/'openaeo/scripts/tests/test_scripts.py')
+run('-I',skills/'openaeo/scripts/tests/test_report.py')
 with tempfile.TemporaryDirectory() as temp:
     t=Path(temp)
     (t/'brand.json').write_text(json.dumps(dict(brand='Lark',domain='lark.example')))

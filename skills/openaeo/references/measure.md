@@ -41,4 +41,4 @@ Branded search impressions in Google Search Console, and direct traffic. Both te
 
 ## Write it down
 
-Add a "Measurement" section to `aeo/report.md`: what's tracked now, where, and the baseline numbers for the last 30 days, so the rerun can compare.
+If a baseline is available, add a short measurement finding in `aeo/report.json`. Name the metric, source and comparison period. Regenerate `aeo/report.html`. Label missing conversion data as unmeasured.

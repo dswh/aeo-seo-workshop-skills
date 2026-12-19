@@ -430,14 +430,24 @@ Save work/campaign-plan.md. Stop at the plan. Do not execute the campaign.
 
 Claude Code `/openaeo` · Codex CLI `$openaeo`
 
-Audit the difference between names, source links and positive picks.
+OpenAEO produces a standalone **HTML audit report**. The first screen shows how often the brand was recommended, which services were tested and the first change to consider. Select a square for the saved answer and sources. The report works offline and includes print and CSV controls.
+
+For a new audit, use this prompt in Claude Code or Codex.
+
+```text
+Use OpenAEO to audit [brand and website] for [buyer and market].
+Show me the questions first. Deliver the findings in a buyer-ready HTML report.
+Show what to change first, the evidence and how to check the result.
+```
+
+For the local exercise, reuse the reviewed scores from Step 5.
 
 ```text
 Read skills/openaeo/SKILL.md and its references/scoring.md.
 Use work/audit/answers and work/audit/results.json from the first exercise.
-For each answer, quote the positive pick and identify any link to the target domain.
-Compare the reviewed lists with your reading. Explain any disagreement.
-Save work/answer-review.md with one proposed fix and one retest question.
+Turn this fictional example into work/audit/report.html.
+Use examples/page.md to suggest one fix and a way to retest it.
+Keep the search result separate and label the demo data.
 Do not change the scores, upload the answers or contact a service.
 ```
 
@@ -488,4 +498,4 @@ If you are doing the local exercise, skip the provider check. It reports an erro
 - [Routing guide](ROUTING.md) maps requests to workshop skills.
 - [OpenAEO method](knowledge/method/README.md) explains prompt design and measurement. [Playbooks](knowledge/playbooks/README.md) cover fixes.
 - The workshop skills share a common folder layout. Both dashboards use the AEO-01 renderer.
-- OpenAEO and its knowledge base come from [wespreadjam/openaeo at c2ceed6](https://github.com/wespreadjam/openaeo/tree/c2ceed6613c58da37aea4b5e1e4df97f8fb3d659) with punctuation normalised. The [upstream MIT licence](skills/openaeo/LICENSE) applies to that material.
+- OpenAEO and its knowledge base come from [wespreadjam/openaeo at c2ceed6](https://github.com/wespreadjam/openaeo/tree/c2ceed6613c58da37aea4b5e1e4df97f8fb3d659) with punctuation normalised. The workshop edition adds a [portable HTML report](skills/openaeo/references/report.md) and a [local renderer](skills/openaeo/scripts/render_report.py). The [upstream MIT licence](skills/openaeo/LICENSE) applies to that material.

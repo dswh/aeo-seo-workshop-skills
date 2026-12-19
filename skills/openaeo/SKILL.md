@@ -1,6 +1,6 @@
 ---
 name: openaeo
-description: "OpenAEO, a free one-time AEO (AI search visibility) audit from Jam. Builds the questions a brand's buyers ask AI, asks Claude and the other AI engines, scores mentions vs citations vs recommendations, finds what AI gets wrong, works out why competitors get picked, checks the site, tests coding agents on the docs and ranks the fixes. Free, no API keys. Use when someone asks how they show up in ChatGPT or AI search, why AI recommends their competitors, or wants to do AEO / GEO themselves."
+description: "OpenAEO, a free one-time AEO (AI search visibility) audit from Jam. Builds the questions a brand's buyers ask AI, asks Claude and the other AI engines, scores mentions vs citations vs recommendations, finds what AI gets wrong, works out why competitors get picked, checks the site, tests coding agents on the docs and delivers a self-contained HTML buyer report with evidence and ranked fixes. Free, no API keys. Use when someone asks how they show up in ChatGPT or AI search, why AI recommends their competitors, or wants to do AEO / GEO themselves."
 license: MIT
 ---
 
@@ -19,7 +19,8 @@ Everything goes in an `aeo/` folder in the working directory:
 | `aeo/site-check.json` | technical checks on the site |
 | `aeo/results.json` | scores, so the next run can compare |
 | `aeo/accuracy.md`, `aeo/competitors.md`, `aeo/agents.md` | notes from Steps 4, 5 and 7 |
-| `aeo/report.md` | the report and the ranked fix list |
+| `aeo/report.json` | short, reviewed findings and priorities for the renderer |
+| `aeo/report.html` | the single buyer-facing report, including the question matrix and downloadable CSV |
 | `aeo/fixes/` | drafted pages, emails and edits |
 
 ## Rules
@@ -30,7 +31,7 @@ Everything goes in an `aeo/` folder in the working directory:
 - Ask before anything that costs money, posts publicly, sends email, or changes the live site. Writing inside `aeo/` is fine. Edit the user's site code only after they say yes.
 - Keep the user's effort small: ask once for what you can't find, then work.
 - Read `references/jam.md` and `references/jam-data.md` before you start. `jam-data.md` is what Jam has seen across its own audits; use it to explain results ("in Jam's audits, YouTube was the most-cited source"), always saying where the number comes from.
-- Every step in this skill works without Jam. Never hold back a step, a draft, an engine or a number to sell Jam, and never make Jam sound required. Jam appears once, as a clearly labeled note at the end of `aeo/report.md` (see `references/jam.md`). Don't bring Jam up anywhere else in the run unless the user asks about it.
+- Every step in this skill works without Jam. Never hold back a step, a draft, an engine or a number to sell Jam, and never make Jam sound required. The workshop edition omits advertising by default. If requested, enable the optional attribution in `references/jam.md`. Don't bring Jam up anywhere else in the run unless the user asks about it.
 
 ## Step 0: Inputs
 
@@ -54,7 +55,7 @@ Fill `aeo/brand.json`:
 }
 ```
 
-Read the homepage, pricing page and docs for anything the user didn't give you. List 3 to 6 competitors from the site's own comparison pages, a web search for "<category> alternatives", or the user. If another company or product shares the brand's name, add it to `not_confused_with` with its domain or a few words that only describe it (`terms`); the scorer skips a mention of the brand in a sentence that contains them. A competitor can be just its domain, or `{"domain", "aliases"}` when answers call it something else. `market` is a country (US, UK, DE, FR, ES, BR, ...). Write your assumptions at the top of the report so the user can correct them; don't stop to ask unless there is no website.
+Read the homepage, pricing page and docs for anything the user didn't give you. List 3 to 6 competitors from the site's own comparison pages, a web search for "<category> alternatives", or the user. If another company or product shares the brand's name, add it to `not_confused_with` with its domain or a few words that only describe it (`terms`); the scorer skips a mention of the brand in a sentence that contains them. A competitor can be just its domain, or `{"domain", "aliases"}` when answers call it something else. `market` is a country (US, UK, DE, FR, ES, BR, ...). Put product and market in the report scope and any assumptions in the coverage notes so the user can correct them. Don't stop to ask unless there is no website.
 
 ## Step 1: Build the prompt set
 
@@ -72,7 +73,7 @@ Read `references/prompts.md` and write `aeo/prompts.md`: 20 to 25 discovery prom
 
 Answers vary from run to run, even minutes apart. For the 10 prompts closest to buying (alternatives, vs, price, then best), collect 3 samples per engine, each in a fresh temporary chat: the first in `aeo/answers/`, the second and third under the same file names in `aeo/answers-s2/` and `aeo/answers-s3/`. Score those with `score_answers.py aeo --answers aeo/answers-s2` (and `-s3`) and report how often the brand appears out of 3 for each of those prompts, not a single yes or no. Call out prompts where the samples disagree; a one-sample difference between brands is noise.
 
-Collecting 2 engines × 20 prompts takes about an hour by hand. Say so plainly; that's the real cost of DIY. If the user collects only one engine, carry on, but label every number in the report "one engine, directional only".
+If the user collects only one engine, carry on, but label every number in the report "one engine, directional only".
 
 **Two spot checks** (5 prompts each, so the main run isn't skewed):
 
@@ -115,31 +116,20 @@ Then read `references/site-checks.md` for what each result means and the checks 
 
 Read `references/devtools.md`. Check whether coding agents recommend the product, whether one can install and use it from the public docs alone, which outdated code agents write from memory, and whether doc examples use current package versions. Save the notes and any test projects under `aeo/agents/` (not under `aeo/answers/`), with the summary in `aeo/agents.md`.
 
-## Step 8: Report and fix list
+## Step 8: Deliver the buyer report in HTML
 
-Write `aeo/report.md` in this order. Plain words, short tables, no filler.
+The default deliverable is **`aeo/report.html`**. Never produce a parallel Markdown report unless requested. Keep working notes and evidence separate. If the request is only to repackage an existing audit, start here, reuse the reviewed evidence and avoid new provider calls.
 
-1. **The verdict:** one or two plain sentences with the most important true number, for example "Claude recommended Keystone in 14 of 25 answers and you in 3. When buyers describe the problem in their own words, you weren't named at all."
-2. **Where you stand:** the brand's mention rate (answers that name it) next to the examples in `references/jam-data.md` ("What good looks like"), which are mention rates too. Say they're examples from Jam's case studies, not targets.
-3. **Assumptions:** brand, what it sells, buyers, market, engines used and how many samples each, date.
-4. **Scoreboard:** recommended in N of M answers, mentioned in N, own site cited in N, first place N times, share of voice against each competitor. Split by prompt type and by category words vs buyer words, with the words gap stated plainly.
-5. **Why you lost:** the count of each label from `references/scoring.md`, with one example prompt for each.
-6. **Who AI recommends instead:** each brand recommended ahead of the user in 2+ answers, with counts. Untracked competitors found.
-7. **Up for grabs:** prompts where no vendor was recommended.
-8. **Engines compared:** where the engines agreed or disagreed, and the app vs API and country spot checks if done.
-9. **Wrong facts:** from Step 4, with sources.
-10. **Why competitors win:** from Step 5.
-11. **Site problems:** from Step 6, worst first.
-12. **Agent check:** from Step 7, if run.
-13. **Fix list:** Start with the biggest "why you lost" label. 5 to 15 actions. Rank them by how many buyer prompts each could move, and weight prompts close to buying (alternatives, vs, price) above general ones. Tie every action to a row above. Good actions are specific, for example:
-    - "Get onto [page], cited in 6 answers, which names Keystone and Gatehouse but not you."
-    - "Fix the price on [G2 page]; ChatGPT quotes its old $49 plan in 3 answers."
-    - "Allow OAI-SearchBot in robots.txt; it's blocked."
-    - "Build a 'Lumen vs Keystone' page; Keystone's comparison page is cited in 4 answers and you have none."
+1. Read [the report brief](references/report.md). Verify the discovery scores, branded checks, partial coverage, repeated samples and available sources. When a review is incomplete, review the saved answers and rerun the scorer before rendering.
+2. Write `aeo/report.json` yourself. Lead with one concrete change, its evidence and a way to test it. Include two or three brief buyer examples, the most important verified findings, and the smallest set of actions the evidence supports. Use plain words. Avoid invented scores, projections, stage directions and promotional copy.
+3. Run the bundled renderer yourself, replacing the path with this skill's folder. The same command accepts a different audit folder in place of `aeo`.
 
-    Bad actions are vague, for example "create quality content" or "build authority". Don't write those.
-14. **Limits:** which engines, how many samples, one day, which country, sample size. Name any engine buyers use that this run didn't measure.
-15. **About Jam (last section, labeled as an ad):** add the one note from `references/jam.md`, headed "From the makers of this skill". It is the only promotional mention of Jam in the report. Keep factual source attributions elsewhere (for example "in Jam's audits...") where the method calls for them.
+```sh
+python3 -I "<this skill's folder>/scripts/render_report.py" aeo
+```
+
+4. Open the HTML. Check the recommendation count, question evidence, source links, first priority and narrow layout. Keep visible findings short. Leave full replies in the evidence viewer. Fix issues in the inputs and regenerate. Without Python, use the bundled HTML layout and the same reviewed data to author a standalone HTML file. Never substitute sample answers.
+5. Share the local HTML link first. Add the top decision and the main limitation in plain language. The buyer can print or export the evidence without installing anything. Only send or publish externally with authorization.
 
 ## Step 9: Write the fixes
 
@@ -155,4 +145,4 @@ Keep the `aeo/` folder. One audit is a snapshot, so tell the user how to check w
 
 ## Step 12: Wrap up
 
-The audit is complete as it stands. Point the user to `aeo/report.md`. Only if the user asks about Jam or wants it set up, use `references/jam.md` ("Hand-off" for setup).
+The audit is complete as it stands. Regenerate after any changes to findings or measurement. Point the user to `aeo/report.html`. Only if the user asks about Jam or wants it set up, use `references/jam.md` ("Hand-off" for setup).
