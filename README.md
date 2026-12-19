@@ -64,48 +64,48 @@ Start with browser access. Add another service only when you need the job it doe
 | --- | --- |
 | Read the site and check Google, AI Mode and ChatGPT | Use the agent’s browser or connect [Playwright MCP](https://github.com/microsoft/playwright-mcp). If a site needs sign-in, open it yourself and share the result. |
 | Extract text from many public pages | [Firecrawl MCP](https://docs.firecrawl.dev/mcp-server) is an optional connection for your agent. The repo’s content crawler can also run locally or use [Apify](https://docs.apify.com/integrations/api). |
-| Run a larger automated comparison | AEO-01 needs Apify or [SerpApi](https://serpapi.com/search-api) for Google results and keys for the model providers you choose. Label API responses separately from browser answers. |
-| Find public conversations on X, Reddit or LinkedIn | AEO-03 uses Apify and a model key to find and classify public search results. No separate X connection is required. |
+| Run a larger automated comparison | Brand Visibility needs Apify or [SerpApi](https://serpapi.com/search-api) for Google results and keys for the model providers you choose. Label API responses separately from browser answers. |
+| Find public conversations on X, Reddit or LinkedIn | Social Listening uses Apify and a model key to find and classify public search results. No separate X connection is required. |
 
 Ask the agent to check access and explain costs before paid calls. Configure keys privately. Never paste them into a chat or commit them to the repo.
 
 ## The essential three
 
-OpenAEO can deliver the audit on its own. These two editing skills help turn a finding into a page change.
+Start with **OpenAEO** to see what buyers hear. Use **Content Gaps** to decide what to change. Use **Page Editor** to rewrite an existing page.
 
 | Skill | What it delivers | Prompt for your brand |
 | --- | --- | --- |
-| [OpenAEO](skills/openaeo/SKILL.md) | An HTML report with saved answers, source links and recommendations by question. | Which answers link to our site but recommend a competitor? |
-| [Content recommendations · AEO-02](skills/aeo-content-recommendations/SKILL.md) | A decision on which pages to keep, improve or create. | For the biggest gap, should we edit an existing page or create one? |
-| [On-page optimizer · SEO-03](skills/on-page-optimizer/SKILL.md) | Revised titles, headings and copy for an existing page. | Rewrite the opening to answer the buyer’s question. Show the before and after. |
+| [OpenAEO](skills/openaeo/SKILL.md) | Audit one buyer question or a small set. Get an HTML report with answers, sources and recommended fixes. | Which answers link to our site but recommend a competitor? |
+| [Content Gaps](skills/content-gaps/SKILL.md) | A decision on which pages to keep, improve or create. | For the biggest gap, should we edit an existing page or create one? |
+| [Page Editor](skills/page-editor/SKILL.md) | Revised titles, headings and copy for an existing page. | Rewrite the opening to answer the buyer’s question. Show the before and after. |
 
 ## Four more skills used in the workshop
 
 | Skill | When it helps | Prompt for your brand |
 | --- | --- | --- |
-| [Brand visibility analysis · AEO-01](skills/aeo-brand-visibility-analysis/SKILL.md) | Build a larger question set and run it across search and AI providers. | Draft 20 buyer questions for our product. Show me the questions before running them. |
-| [Technical SEO audit · SEO-01](skills/technical-seo-audit/SKILL.md) | Find issues that block search engines from reading or indexing a page. | What could keep this page out of Google? Show the evidence. |
-| [Internal linking optimizer · SEO-06](skills/internal-linking-optimizer/SKILL.md) | Find hard-to-reach pages and suggest links to them. | Which existing pages should link to our new guide? Suggest the link text. |
-| [Content planner · SEO-05](skills/content-planner/SKILL.md) | Group related gaps and prioritize topics for a content brief. | Turn our top finding into a brief with a reviewer and a way to check the result. |
+| [Brand Visibility](skills/brand-visibility/SKILL.md) | Test many questions across providers and measure how often your brand appears. | Draft 20 buyer questions for our product. Show me the questions before running them. |
+| [Site Audit](skills/site-audit/SKILL.md) | Find issues that block search engines from reading or indexing a page. | What could keep this page out of Google? Show the evidence. |
+| [Internal Links](skills/internal-links/SKILL.md) | Find hard-to-reach pages and suggest links to them. | Which existing pages should link to our new guide? Suggest the link text. |
+| [Content Planner](skills/content-planner/SKILL.md) | Group related gaps and prioritize topics for a content brief. | Turn our top finding into a brief with a reviewer and a way to check the result. |
 
 ## Five skills for specific jobs
 
 | Skill | When it helps | Prompt for your brand |
 | --- | --- | --- |
-| [Social listening · AEO-03](skills/aeo-social-listening/SKILL.md) | Find the words buyers use in public discussions. | Find public posts about the problem our product solves. Include source links. |
-| [Content creator · SEO-02](skills/content-creator/SKILL.md) | Draft a new guide or article from a topic, brief and verified product facts. | Write the guide from our brief. Flag any claims we still need to verify. |
-| [Schema markup generator · SEO-04](skills/schema-markup-generator/SKILL.md) | Create or validate structured data for a page. | Suggest the right schema for this guide and check it against the page. |
-| [Search performance analyzer · SEO-07](skills/search-performance-analyzer/SKILL.md) | Spot missed clicks and declining pages in Search Console or Analytics exports. | Which pages appear often in Google but get few clicks? |
-| [Competitor authority · SEO-08](skills/competitor-authority/SKILL.md) | Identify keywords competitors rank for and websites that link to them. | Which sites link to our competitors but skip us? Check costs first. |
+| [Social Listening](skills/social-listening/SKILL.md) | Find the words buyers use in public discussions. | Find public posts about the problem our product solves. Include source links. |
+| [Article Writer](skills/article-writer/SKILL.md) | Draft a new guide or article from a topic, brief and verified product facts. | Write the guide from our brief. Flag any claims we still need to verify. |
+| [Schema Builder](skills/schema-builder/SKILL.md) | Create or validate structured data for a page. | Suggest the right schema for this guide and check it against the page. |
+| [Search Performance](skills/search-performance/SKILL.md) | Spot missed clicks and declining pages in Search Console or Analytics exports. | Which pages appear often in Google but get few clicks? |
+| [Competitor Research](skills/competitor-research/SKILL.md) | Identify keywords competitors rank for and websites that link to them. | Which sites link to our competitors but skip us? Check costs first. |
 
 ## Three skills you can skip for a first audit
 
-OpenAEO includes its own report. The two dashboard skills use the same layout for AEO-01 results. Pick one if you need it.
+OpenAEO includes its own report. Both dashboards use the same Brand Visibility data and layout. Choose one based on what you want to see.
 
 | Skill | When it helps | Prompt for your brand |
 | --- | --- | --- |
-| [Brand presence dashboard](skills/aeo-brand-presence-dashboard/SKILL.md) | Present an existing AEO-01 run as an interactive HTML dashboard. | Build a dashboard from our scored answers. Stop if the real data is missing. |
-| [LLM brand dashboard](skills/aeo-llm-brand-dashboard/SKILL.md) | Explore individual questions and compare completed runs over time. | Compare our scored runs and show where our recommendations changed. |
-| [SEO and AEO campaign runner](skills/run-seo-aeo-campaign/SKILL.md) | Coordinate research, site checks, writing and measurement. | Plan the campaign. Flag missing inputs and costs before starting. |
+| [Visibility Dashboard](skills/visibility-dashboard/SKILL.md) | Summarize a single Brand Visibility run in an interactive report. | Build a dashboard from our scored answers. Stop if the real data is missing. |
+| [Trend Dashboard](skills/trend-dashboard/SKILL.md) | Explore individual questions and compare completed runs over time. | Compare our scored runs and show where our recommendations changed. |
+| [Campaign Runner](skills/campaign-runner/SKILL.md) | Coordinate research, site checks, writing and measurement. | Plan the campaign. Flag missing inputs and costs before starting. |
 
 OpenAEO is adapted from [the original project](https://github.com/wespreadjam/openaeo) under its [MIT licence](skills/openaeo/LICENSE).

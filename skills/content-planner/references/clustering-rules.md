@@ -57,8 +57,8 @@ Rule of thumb:
 Before finalizing a cluster as "new content", check:
 
 - Do you already have a page targeting this head term?
-- If yes, run `on-page-optimizer` on that page instead of writing new content
-- If you have multiple pages already targeting this cluster, you have cannibalization - pick the canonical URL (usually the one with more backlinks or stronger commercial intent), 301 the others into it, and run `on-page-optimizer` on the survivor.
+- If yes, run `page-editor` on that page instead of writing new content
+- If you have multiple pages already targeting this cluster, you have cannibalization - pick the canonical URL (usually the one with more backlinks or stronger commercial intent), 301 the others into it, and run `page-editor` on the survivor.
 
 ## Output formatting
 

@@ -10,12 +10,12 @@ Inputs (mix and match - at least one must be supplied):
 
     Brand context  --icp-md             company docs/01-ICP.md
                    --brand-md           company docs/02-Brand.md
-    AEO            --aeo-01-scorecard   AEO/01 output/aeo_scorecard.csv
-                   --aeo-02-csv         AEO/02 aeo_content_recommendations.csv
-    GSC (SEO-07)   --gsc-striking-csv   striking_distance.csv
+    AEO            --visibility-scorecard   ../brand-visibility/output/aeo_scorecard.csv
+                   --content-gaps-csv         ../content-gaps/output/aeo_content_recommendations.csv
+    GSC (Search Performance)   --gsc-striking-csv   striking_distance.csv
                    --gsc-decay-csv      decay.csv
                    --gsc-cannibal-csv   cannibalization_rank_swap.csv
-    Ahrefs (SEO-08) --ahrefs-content-gap-json   content_gap.json
+    Ahrefs (Competitor Research) --ahrefs-content-gap-json   content_gap.json
                     --ahrefs-volume-json        volume_kd.json
     Manual         --manual-txt   one-keyword-per-line text file
 """
@@ -71,8 +71,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--icp-md", help="company docs/01-ICP.md")
     ap.add_argument("--brand-md", help="company docs/02-Brand.md")
-    ap.add_argument("--aeo-01-scorecard")
-    ap.add_argument("--aeo-02-csv")
+    ap.add_argument("--visibility-scorecard")
+    ap.add_argument("--aeo-01-scorecard", dest="visibility_scorecard", help=argparse.SUPPRESS)
+    ap.add_argument("--content-gaps-csv")
+    ap.add_argument("--aeo-02-csv", dest="content_gaps_csv", help=argparse.SUPPRESS)
     ap.add_argument("--gsc-striking-csv")
     ap.add_argument("--gsc-decay-csv")
     ap.add_argument("--gsc-cannibal-csv")
@@ -86,27 +88,27 @@ def main():
     metadata = defaultdict(dict)
     sources = defaultdict(int)
 
-    # AEO-02
-    for kw, row in _read_csv_column(args.aeo_02_csv, "query"):
+    # Content Gaps
+    for kw, row in _read_csv_column(args.content_gaps_csv, "query"):
         candidates.append(kw)
-        _add(metadata, kw, "aeo_02",
+        _add(metadata, kw, "content_gaps",
              aeo_priority=row.get("priority"),
              aeo_action=row.get("action_type"),
              aeo_related_questions=row.get("related_questions"))
-        sources["aeo_02"] += 1
+        sources["content_gaps"] += 1
 
-    # AEO-01 (only Critical/High or brand-absent rows)
-    for kw, row in _read_csv_column(args.aeo_01_scorecard, "query_tested"):
+    # Brand Visibility (only Critical/High or brand-absent rows)
+    for kw, row in _read_csv_column(args.visibility_scorecard, "query_tested"):
         prio = (row.get("optimization_priority") or "").strip()
         mentioned = (row.get("brand_mentioned") or "").strip().lower() == "true"
         if prio not in ("Critical", "High") and mentioned:
             continue
         candidates.append(kw)
-        _add(metadata, kw, "aeo_01",
+        _add(metadata, kw, "brand_visibility",
              aeo_priority=prio or "Medium",
-             aeo01_brand_mentioned=mentioned,
-             aeo01_overall_assessment=row.get("overall_visibility_assessment"))
-        sources["aeo_01"] += 1
+             visibility_brand_mentioned=mentioned,
+             visibility_overall_assessment=row.get("overall_visibility_assessment"))
+        sources["brand_visibility"] += 1
 
     # GSC striking
     for kw, row in _read_csv_column(args.gsc_striking_csv, "query"):

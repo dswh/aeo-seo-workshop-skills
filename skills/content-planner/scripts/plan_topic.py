@@ -126,7 +126,7 @@ def synthesize_why(head_term, members, candidate_meta):
     for kw in [head_term] + (members or []):
         m = candidate_meta.get(" ".join((kw or "").split()).lower()) or {}
         for s in m.get("sources") or []:
-            sources.add(s)
+            sources.add({"aeo_01": "brand_visibility", "aeo_02": "content_gaps"}.get(s, s))
         if ahrefs_vol is None and m.get("ahrefs_volume") is not None:
             ahrefs_vol = m["ahrefs_volume"]
         if ahrefs_kd is None and m.get("ahrefs_kd") is not None:
@@ -152,10 +152,10 @@ def synthesize_why(head_term, members, candidate_meta):
     if "gsc_cannibal" in sources and cannibal:
         notes.append(f"**Cannibalization:** two URLs compete (`{cannibal}`). "
                      f"Consolidate into one canonical page or differentiate intent.")
-    if "aeo_01" in sources and (aeo_priority in ("Critical", "High")):
+    if "brand_visibility" in sources and (aeo_priority in ("Critical", "High")):
         notes.append(f"**AEO gap (priority: {aeo_priority}):** brand is invisible or weak in "
                      f"AI-engine answers; high citation-uplift potential.")
-    if "aeo_02" in sources:
+    if "content_gaps" in sources:
         notes.append(f"**AEO content recommendation flagged this query** "
                      f"({aeo_priority or 'Medium'} priority).")
     if "ahrefs_content_gap" in sources:
@@ -352,11 +352,11 @@ def build_brief(cluster, probed_index, candidate_meta, icp_md, brand_md):
     L.append("")
 
     L.append("## Hand-off\n")
-    L.append("1. Pass this brief to **SEO-02 content-creator** to produce the article.")
+    L.append("1. Pass this brief to **Article Writer** to produce the article.")
     L.append("2. Once shipped:")
-    L.append("   - Add the URL to **AEO-02 `output/shipped.csv`**.")
-    L.append("   - Run **SEO-04 schema-markup-generator** on the published URL.")
-    L.append("   - Run **SEO-06 internal-linking-optimizer** to wire it into the link graph.")
+    L.append("   - Add the URL to **Content Gaps `output/shipped.csv`**.")
+    L.append("   - Run **Schema Builder** on the published URL.")
+    L.append("   - Run **Internal Links** to wire it into the link graph.")
     L.append("")
     return "\n".join(L)
 

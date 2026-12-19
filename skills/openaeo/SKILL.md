@@ -1,6 +1,6 @@
 ---
 name: openaeo
-description: "OpenAEO, a free one-time AEO (AI search visibility) audit from Jam. Builds the questions a brand's buyers ask AI, asks Claude and the other AI engines, scores mentions vs citations vs recommendations, finds what AI gets wrong, works out why competitors get picked, checks the site, tests coding agents on the docs and delivers a self-contained HTML buyer report with evidence and ranked fixes. Free, no API keys. Use when someone asks how they show up in ChatGPT or AI search, why AI recommends their competitors, or wants to do AEO / GEO themselves."
+description: "Audit how AI answers mention, cite and recommend a brand. Use for a first audit from live or pasted answers, reviewing recommendations and generating an HTML report with evidence, fixes and a retest plan."
 license: MIT
 ---
 

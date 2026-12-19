@@ -1,0 +1,3 @@
+interface:
+  display_name: "Article Writer"
+  short_description: "Draft a new article from a topic or brief"

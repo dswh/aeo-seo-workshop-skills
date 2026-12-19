@@ -1,0 +1,3 @@
+interface:
+  display_name: "Internal Links"
+  short_description: "Find isolated pages and suggest useful links"

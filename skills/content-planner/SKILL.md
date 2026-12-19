@@ -1,13 +1,15 @@
 ---
 name: content-planner
-description: "single ingestion point for the entire workshop. Pulls keyword/topic candidates from company docs (ICP, brand voice), AEO-01 brand-visibility scorecard, AEO-02 content recommendations, SEO-07 GSC striking-distance / decay / cannibalization, and SEO-08 Ahrefs content-gap + volume/KD; clusters them; emits one rich topic brief per cluster with audience, brand-voice cues, intent, outline (PAA wired in), keywords, things-to-cover, schema recommendation, and direction notes. Briefs are read by SEO-02 (content-creator) for actual article generation. Triggers on \"what should we write next\", \"build a content plan from these gaps\", \"turn these signals into briefs\"."
+description: "Group related questions and search opportunities into topics. Use to prioritize what to write and prepare briefs for Article Writer."
 ---
 
-# SEO Content Planner
+# Content Planner
 
 ## Role in the workshop
 
-> SEO-05 is the **single planning skill** that turns first-party + third-party signals into shippable content briefs. SEO-02 is then the **content creator** that writes the actual article from one of those briefs.## Pipeline
+Content Planner turns search data and buyer questions into briefs. Article Writer turns a brief into a draft.
+
+## Pipeline
 
 ```
 ingest_signals.py → candidates.json (deduped union of all upstream sources + ICP/brand context)
@@ -22,13 +24,13 @@ plan_topic.py → topics/<slug>.md (one rich topic brief per cluster)
 |---|---|---|
 | `--icp-md` | `company docs/01-ICP.md` | Used by `plan_topic.py` to write the **Audience** section of each brief |
 | `--brand-md` | `company docs/02-Brand.md` | Used to extract **brand voice cues** (parses Voice / Tone / Avoid sections + their bullets) |
-| `--aeo-01-scorecard` | `AEO/01 output/aeo_scorecard.csv` | Surfaces queries where the brand is invisible or weak in AI engines (Critical/High priority OR `brand_mentioned=false`) |
-| `--aeo-02-csv` | `AEO/02 output/aeo_content_recommendations.csv` | All AEO-recommended queries with priority/action_type/PAA |
-| `--gsc-striking-csv` | `SEO/07 output/striking_distance.csv` | Queries already ranking 5–15 - highest-ROI rewrite targets |
-| `--gsc-decay-csv` | `SEO/07 output/decay.csv` | Pages losing traffic - refresh briefs (top_query becomes the kw) |
-| `--gsc-cannibal-csv` | `SEO/07 output/cannibalization_rank_swap.csv` | Two URLs competing - consolidate / differentiate briefs |
-| `--ahrefs-content-gap-json` | `SEO/08 output/content_gap.json` | Keywords ≥1 competitor ranks top-10 for, we don't |
-| `--ahrefs-volume-json` | `SEO/08 output/volume_kd.json` | Pure enrichment - adds volume/KD to candidates already collected |
+| `--visibility-scorecard` | `../brand-visibility/output/aeo_scorecard.csv` | Surfaces queries where the brand is invisible or weak in AI engines (Critical/High priority OR `brand_mentioned=false`) |
+| `--content-gaps-csv` | `../content-gaps/output/aeo_content_recommendations.csv` | All AEO-recommended queries with priority/action_type/PAA |
+| `--gsc-striking-csv` | `../search-performance/output/striking_distance.csv` | Queries already ranking 5–15 - highest-ROI rewrite targets |
+| `--gsc-decay-csv` | `../search-performance/output/decay.csv` | Pages losing traffic - refresh briefs (top_query becomes the kw) |
+| `--gsc-cannibal-csv` | `../search-performance/output/cannibalization_rank_swap.csv` | Two URLs competing - consolidate / differentiate briefs |
+| `--ahrefs-content-gap-json` | `../competitor-research/output/content_gap.json` | Keywords ≥1 competitor ranks top-10 for, we don't |
+| `--ahrefs-volume-json` | `../competitor-research/output/volume_kd.json` | Pure enrichment - adds volume/KD to candidates already collected |
 | `--manual-txt` | one keyword per line | Manual additions |
 
 ## What each topic brief contains
@@ -46,7 +48,7 @@ plan_topic.py → topics/<slug>.md (one rich topic brief per cluster)
 - **Schema recommendation** - aligned with intent
 - **Direction notes** - TL;DR-as-AI-overview-hook, intent-specific guidance
 - **Things to avoid** - anchored on brand voice cues
-- **Hand-off** - explicit pointers to SEO-02 (writer), AEO-02 shipped.csv, SEO-04 (schema), SEO-06 (links)
+- **Hand-off** - explicit pointers to Article Writer (writer), Content Gaps shipped.csv, Schema Builder (schema), Internal Links (links)
 
 ## End-to-end
 
@@ -55,12 +57,12 @@ plan_topic.py → topics/<slug>.md (one rich topic brief per cluster)
 python scripts/ingest_signals.py \
  --icp-md "../../company docs/01-ICP.md" \
  --brand-md "../../company docs/02-Brand.md" \
- --aeo-01-scorecard "../../skills/aeo-brand-visibility-analysis/output/aeo_scorecard.csv" \
- --aeo-02-csv "../../skills/aeo-content-recommendations/output/aeo_content_recommendations.csv" \
- --gsc-striking-csv ../search-performance-analyzer/output/striking_distance.csv \
- --gsc-decay-csv ../search-performance-analyzer/output/decay.csv \
- --ahrefs-content-gap-json ../competitor-authority/output/content_gap.json \
- --ahrefs-volume-json ../competitor-authority/output/volume_kd.json \
+ --visibility-scorecard "../../skills/brand-visibility/output/aeo_scorecard.csv" \
+ --content-gaps-csv "../../skills/content-gaps/output/aeo_content_recommendations.csv" \
+ --gsc-striking-csv ../search-performance/output/striking_distance.csv \
+ --gsc-decay-csv ../search-performance/output/decay.csv \
+ --ahrefs-content-gap-json ../competitor-research/output/content_gap.json \
+ --ahrefs-volume-json ../competitor-research/output/volume_kd.json \
  --out output/candidates.json
 
 # 2. SERP probe - Apify is recommended (returns PAA). Add --enrich-pages for H2/word-count/freshness.
@@ -79,6 +81,6 @@ python scripts/plan_topic.py \
 
 ## What this skill does NOT do
 
-- It does NOT write articles. That's SEO-02's job. This skill produces the brief that SEO-02 reads.
-- It does NOT crawl the brand site. AEO-02 already does that and feeds queries here.
-- It does NOT call any LLM. Briefs are template-rendered from the gathered signals - fast, deterministic, cheap. The LLM cost is in SEO-02 (writing).
+- It does NOT write articles. That's Article Writer's job. This skill produces the brief that Article Writer reads.
+- It does NOT crawl the brand site. Content Gaps already does that and feeds queries here.
+- It does NOT call any LLM. Briefs are template-rendered from the gathered signals - fast, deterministic, cheap. The LLM cost is in Article Writer (writing).

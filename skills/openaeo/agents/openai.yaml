@@ -1,0 +1,3 @@
+interface:
+  display_name: "OpenAEO"
+  short_description: "Turn AI answers into an HTML visibility audit"

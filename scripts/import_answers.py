@@ -1,4 +1,4 @@
-"""Prepare one unbranded AEO-01 question for OpenAEO. Preserve search rows separately."""
+"""Prepare one unbranded Brand Visibility question for OpenAEO. Preserve search rows separately."""
 import argparse
 import json
 from pathlib import Path
@@ -10,7 +10,7 @@ def save(path, payload):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('raw', type=Path)
-    cli.add_argument('question', help='AEO-01 ID such as Q02')
+    cli.add_argument('question', help='Brand Visibility ID such as Q02')
     cli.add_argument('brand', type=Path, help='OpenAEO brand.json')
     cli.add_argument('out', type=Path, help='A new folder for this run')
     args = cli.parse_args()

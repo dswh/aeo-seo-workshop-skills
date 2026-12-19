@@ -4,8 +4,8 @@
 Single Apify actor used across the entire AEO + SEO skill set:
   - apify/google-search-scraper (free, $5/mo Apify credit covers ~500 queries)
 
-Why one actor: deduplicates the patch surface across SEO 02 (serp_fetcher),
-SEO 03 (uses serp_fetcher), SEO 05 (probe_serps), and the AEO skills. Country
+Why one actor: deduplicates the patch surface across Article Writer (serp_fetcher),
+Page Editor (uses serp_fetcher), Content Planner (probe_serps), and the AEO skills. Country
 Bean test run showed DuckDuckGo HTML rate-limiting at ~5-10 queries - Apify
 doesn't have that problem on the free tier for the volumes these skills run.
 

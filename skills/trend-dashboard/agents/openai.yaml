@@ -1,0 +1,3 @@
+interface:
+  display_name: "Trend Dashboard"
+  short_description: "Compare saved runs and inspect changes over time"

@@ -4,8 +4,8 @@ Helpers reused across multiple skills. Always invoke fresh - never rely on cache
 
 ## adapters
 
-- `gsc_ga4.py` - GSC + GA4 CSV reading helpers. Re-exports from `search-performance-analyzer/scripts/_common.py`. Used by skills 03 (on-page optimizer's GSC join) and 06 (internal-linking GA4 weighting).
-_(SEO-08's Apify client lives at `competitor-authority/scripts/apify_client.py`; SEO-08 scripts import it directly.)_
+- `gsc_ga4.py` - GSC + GA4 CSV reading helpers. Re-exports from `search-performance/scripts/_common.py`. Used by Page Editor and Internal Links.
+_(Competitor Research's Apify client lives at `competitor-research/scripts/apify_client.py`; Competitor Research scripts import it directly.)_
 
 Skills should `from _shared import gsc_ga4` (or `ahrefs`) so the adapter import path is one place to update if the implementation moves.
 

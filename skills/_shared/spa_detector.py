@@ -16,7 +16,7 @@ returning:
         "p0_finding": str | None,   # one-line "deploy SSR/SSG" message when is_spa
     }
 
-Used by SEO-01, SEO-04, SEO-06 to short-circuit follow-on findings that would
+Used by Site Audit, Schema Builder, Internal Links to short-circuit follow-on findings that would
 all be artifacts of the SPA shell.
 """
 

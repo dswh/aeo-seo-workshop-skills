@@ -1,0 +1,3 @@
+interface:
+  display_name: "Site Audit"
+  short_description: "Find issues that keep pages out of search"

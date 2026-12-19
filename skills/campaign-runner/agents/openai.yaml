@@ -1,0 +1,3 @@
+interface:
+  display_name: "Campaign Runner"
+  short_description: "Coordinate a full search and AI campaign"
