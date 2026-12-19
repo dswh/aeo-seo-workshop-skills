@@ -1,0 +1,28 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "REPLACE_ME: https://example.com/#org",
+  "name": "REPLACE_ME: Brand name",
+  "url": "REPLACE_ME: https://example.com",
+  "logo": "REPLACE_ME: absolute URL of square logo, ≥ 112×112",
+  "sameAs": [
+    "REPLACE_ME: LinkedIn URL",
+    "REPLACE_ME: Twitter/X URL",
+    "REPLACE_ME: Crunchbase URL"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "REPLACE_ME: +1-555-555-5555",
+    "contactType": "customer support",
+    "areaServed": "REPLACE_ME: US (or list of country codes)",
+    "availableLanguage": ["English"]
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "REPLACE_ME: 123 Main St",
+    "addressLocality": "REPLACE_ME: City",
+    "addressRegion": "REPLACE_ME: State",
+    "postalCode": "REPLACE_ME: 10001",
+    "addressCountry": "US"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "REPLACE_ME: https://example.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "REPLACE_ME: Category name",
+      "item": "REPLACE_ME: https://example.com/category"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "REPLACE_ME: Page name",
+      "item": "REPLACE_ME: https://example.com/category/page"
+    }
+  ]
+}

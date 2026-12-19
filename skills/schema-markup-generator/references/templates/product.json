@@ -1,0 +1,21 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "REPLACE_ME: product name",
+  "image": "REPLACE_ME: absolute URL of product image",
+  "description": "REPLACE_ME: short product description",
+  "sku": "REPLACE_ME: SKU or product ID",
+  "brand": {
+    "@type": "Brand",
+    "name": "REPLACE_ME: brand name"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "REPLACE_ME: numeric price, no currency symbol",
+    "priceCurrency": "REPLACE_ME: ISO 4217 (e.g., USD)",
+    "availability": "https://schema.org/InStock",
+    "url": "REPLACE_ME: absolute URL of this product page",
+    "priceValidUntil": "REPLACE_ME: YYYY-MM-DD",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}

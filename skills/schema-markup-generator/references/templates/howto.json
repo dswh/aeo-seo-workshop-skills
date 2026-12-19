@@ -1,0 +1,33 @@
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "REPLACE_ME: How to [verb] [object]",
+  "description": "REPLACE_ME: 1–2 sentence summary of what the reader will accomplish",
+  "image": "REPLACE_ME: absolute URL of hero image (optional but recommended)",
+  "totalTime": "REPLACE_ME: ISO 8601 duration, e.g., PT30M",
+  "estimatedCost": {
+    "@type": "MonetaryAmount",
+    "currency": "USD",
+    "value": "REPLACE_ME: estimated cost or 0 if free"
+  },
+  "supply": [
+    { "@type": "HowToSupply", "name": "REPLACE_ME: required item 1" }
+  ],
+  "tool": [
+    { "@type": "HowToTool", "name": "REPLACE_ME: required tool 1" }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "REPLACE_ME: Step 1 short name",
+      "text": "REPLACE_ME: Step 1 instructions in detail",
+      "image": "REPLACE_ME: optional step image URL",
+      "url": "REPLACE_ME: optional anchor URL for this step"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "REPLACE_ME: Step 2 short name",
+      "text": "REPLACE_ME: Step 2 instructions"
+    }
+  ]
+}

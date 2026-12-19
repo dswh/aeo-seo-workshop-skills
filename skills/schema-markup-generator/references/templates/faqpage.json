@@ -1,0 +1,22 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "REPLACE_ME: Question text exactly as visible on the page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "REPLACE_ME: Direct, complete answer text exactly as visible on the page. Do not paraphrase."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "REPLACE_ME: Second visible question?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "REPLACE_ME: Visible answer."
+      }
+    }
+  ]
+}

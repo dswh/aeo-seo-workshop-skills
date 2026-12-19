@@ -1,0 +1,41 @@
+{
+  "@context": "https://schema.org",
+  "@type": "REPLACE_ME: LocalBusiness or specific subtype (Restaurant, Dentist, etc.)",
+  "name": "REPLACE_ME: Business name",
+  "image": "REPLACE_ME: absolute URL of business image",
+  "url": "REPLACE_ME: absolute URL of this page",
+  "telephone": "REPLACE_ME: +1-555-555-5555",
+  "priceRange": "REPLACE_ME: $, $$, $$$, or $$$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "REPLACE_ME: 123 Main St",
+    "addressLocality": "REPLACE_ME: City",
+    "addressRegion": "REPLACE_ME: State or region (e.g., NY)",
+    "postalCode": "REPLACE_ME: 10001",
+    "addressCountry": "REPLACE_ME: ISO 3166-1 alpha-2 (e.g., US)"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "REPLACE_ME: 40.7128",
+    "longitude": "REPLACE_ME: -74.0060"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "10:00",
+      "closes": "16:00"
+    }
+  ],
+  "sameAs": [
+    "REPLACE_ME: Facebook URL",
+    "REPLACE_ME: Yelp URL",
+    "REPLACE_ME: Instagram URL"
+  ]
+}

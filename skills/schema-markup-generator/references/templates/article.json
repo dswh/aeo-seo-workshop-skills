@@ -1,0 +1,24 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "REPLACE_ME: ≤ 110 chars; usually mirrors the page title",
+  "description": "REPLACE_ME: 1–2 sentence description, often reuses the meta description",
+  "author": {
+    "@type": "Person",
+    "name": "REPLACE_ME: Author full name",
+    "url": "REPLACE_ME: absolute URL of author bio page"
+  },
+  "datePublished": "REPLACE_ME: YYYY-MM-DD",
+  "dateModified": "REPLACE_ME: YYYY-MM-DD",
+  "image": "REPLACE_ME: absolute URL of hero image (≥ 1200×675)",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "REPLACE_ME: https://example.com/#org",
+    "name": "REPLACE_ME: Brand name",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "REPLACE_ME: absolute URL of logo (square, ≥ 112×112)"
+    }
+  },
+  "mainEntityOfPage": "REPLACE_ME: absolute URL of this article"
+}
