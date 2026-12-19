@@ -22,4 +22,4 @@ Reusable how-tos distilled from about 40 AEO audits and the work that followed. 
 5. Use the top 20 method to plan the next quarter's pages.
 6. Rerun the same questions and compare.
 
-Examples behind each playbook are in [../case-studies/](../case-studies/README.md). How to measure is in [../method/](../method/README.md).
+Use the [measurement method](../method/README.md) to check the result.

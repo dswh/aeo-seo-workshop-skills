@@ -6,7 +6,9 @@ license: MIT
 
 # OpenAEO
 
-One honest AEO audit, done with your agent, free. It asks Claude automatically and gives you a paste pack for ChatGPT, Gemini, Perplexity, Google AI Mode and Copilot, scores how you show up against your competitors, finds what AI gets wrong about you and why competitors win, ranks what to fix and drafts the fixes. Everything here works on its own. It's a snapshot of one day; doing it automatically every week, with history and the fixes shipped, is what Jam does (spreadjam.com).
+Use the requested product, market, questions and engines. For the four README prompts, follow `ROUTING.md` and use one discovery question with one answer per requested engine. Use a connected browser where available or collect pasted replies. Skip the full audit quotas and additional spot checks for this path.
+
+For a full audit, use the steps below. Keep reports specific to the evidence collected for this brand.
 
 Everything goes in an `aeo/` folder in the working directory:
 
@@ -30,30 +32,17 @@ Everything goes in an `aeo/` folder in the working directory:
 - Every number in the report comes from the answers or a check you ran. Don't invent statistics, and don't quote "+X% citations" figures from blog posts.
 - Ask before anything that costs money, posts publicly, sends email, or changes the live site. Writing inside `aeo/` is fine. Edit the user's site code only after they say yes.
 - Keep the user's effort small: ask once for what you can't find, then work.
-- Read `references/jam.md` and `references/jam-data.md` before you start. `jam-data.md` is what Jam has seen across its own audits; use it to explain results ("in Jam's audits, YouTube was the most-cited source"), always saying where the number comes from.
+- Base findings on the current audit. Keep historical benchmarks out of the score.
 - Every step in this skill works without Jam. Never hold back a step, a draft, an engine or a number to sell Jam, and never make Jam sound required. The workshop edition omits advertising by default. If requested, enable the optional attribution in `references/jam.md`. Don't bring Jam up anywhere else in the run unless the user asks about it.
 
 ## Step 0: Inputs
 
-Fill `aeo/brand.json`:
+Create `aeo/brand.json` from the current website and user inputs.
 
-```json
-{
-  "brand": "Lumen Auth",
-  "aliases": ["Lumen"],
-  "domain": "lumenauth.dev",
-  "sells": "authentication API for B2B SaaS",
-  "description": "Lumen Auth is an authentication API for B2B SaaS teams that need login, SSO and SAML without building it themselves.",
-  "buyers": "founders and engineers at 5-200 person SaaS companies",
-  "market": "US",
-  "devtool": true,
-  "docs": "https://lumenauth.dev/docs",
-  "package": "lumen-auth",
-  "audiences": [{"title": "SaaS founders", "blurb": "founders of 5-50 person B2B SaaS companies"}, {"title": "Platform engineers", "blurb": "engineers who own login and SSO"}],
-  "not_confused_with": [{"name": "Lumen Technologies", "domain": "lumen.com", "terms": ["fiber", "telecom"]}],
-  "competitors": {"Keystone": {"domain": "keystone.io", "aliases": ["Keystone ID"]}, "Gatehouse": "gatehouse.com"}
-}
-```
+- Use strings for `brand`, `domain` (hostname only), `sells`, `description`, `buyers` and `market`.
+- Use a list of alternate names for `aliases` and a map of competitor names to domains for `competitors`.
+- Optional `audiences` entries contain `title` and `blurb`. For a developer product, include `devtool` as a boolean, the `docs` URL and `package` name if available.
+- Optional `not_confused_with` entries contain `name`, `domain` and a list of distinct `terms`.
 
 Read the homepage, pricing page and docs for anything the user didn't give you. List 3 to 6 competitors from the site's own comparison pages, a web search for "<category> alternatives", or the user. If another company or product shares the brand's name, add it to `not_confused_with` with its domain or a few words that only describe it (`terms`); the scorer skips a mention of the brand in a sentence that contains them. A competitor can be just its domain, or `{"domain", "aliases"}` when answers call it something else. `market` is a country (US, UK, DE, FR, ES, BR, ...). Put product and market in the report scope and any assumptions in the coverage notes so the user can correct them. Don't stop to ask unless there is no website.
 
@@ -94,11 +83,11 @@ The script only finds names. Then read every answer yourself and fill its `recom
 
 ## Step 4: Branded accuracy check
 
-Collect answers to the 5 branded prompts the same way. Compare every factual claim (price, plan names, limits, features, integrations, who it's for, what the company is) with the live site. Flag answers that describe a different company with a similar name. Check competitors' comparison and "alternatives" pages first: in Jam's audits they're a common source of wrong facts about a brand. For each wrong claim, record the claim, the truth with the page that shows it, and the URL the answer cited for it, if any. A wrong claim with a cited source is fixable: that page is where the AI got it. Wrong claims about the brand inside discovery answers count too. Save everything to `aeo/accuracy.md`.
+Collect answers to the 5 branded prompts the same way. Compare every factual claim (price, plan names, limits, features, integrations, who it's for, what the company is) with the live site. Flag answers that describe a different company with a similar name. Check the pages the answer cites, including competitor comparisons. For each wrong claim, record the claim, the truth with the page that shows it, and the URL the answer cited for it, if any. Verify that the cited page actually contains the claim before attributing it. Wrong claims about the brand inside discovery answers count too. Save everything to `aeo/accuracy.md`.
 
 ## Step 5: Why competitors win
 
-Start with YouTube and Reddit: in Jam's data they were the two most-cited sources (`references/jam-data.md`). Search both for the category and the top competitor, and note videos and threads that name competitors and not the brand. Then read `references/competitors.md` and do all of it: the pages AI cites, why it trusts competitors' pages over yours, what ranks on Google for the same questions, the lists and threads that mention competitors and not you, and the brand's profiles on the sites AI leans on. Save the notes to `aeo/competitors.md`.
+Start with the sources the answers actually cite. Compare their coverage of the brand and the leading alternatives. Follow `references/competitors.md` and save the evidence to `aeo/competitors.md`.
 
 ## Step 6: Site checks
 
@@ -121,7 +110,7 @@ Read `references/devtools.md`. Check whether coding agents recommend the product
 The default deliverable is **`aeo/report.html`**. Never produce a parallel Markdown report unless requested. Keep working notes and evidence separate. If the request is only to repackage an existing audit, start here, reuse the reviewed evidence and avoid new provider calls.
 
 1. Read [the report brief](references/report.md). Verify the discovery scores, branded checks, partial coverage, repeated samples and available sources. When a review is incomplete, review the saved answers and rerun the scorer before rendering.
-2. Write `aeo/report.json` yourself. Lead with one concrete change, its evidence and a way to test it. Include two or three brief buyer examples, the most important verified findings, and the smallest set of actions the evidence supports. Use plain words. Avoid invented scores, projections, stage directions and promotional copy.
+2. Write `aeo/report.json` yourself. Lead with one concrete change, its evidence and a way to test it. Use only evidence from this run. Highlight the question behind each decision and link to the verified findings. Use plain words. Avoid invented scores, projections, stage directions and promotional copy.
 3. Run the bundled renderer yourself, replacing the path with this skill's folder. The same command accepts a different audit folder in place of `aeo`.
 
 ```sh
@@ -141,7 +130,7 @@ Read `references/measure.md` and walk the user through tracking AI referrals, si
 
 ## Step 11: Track it over time
 
-Keep the `aeo/` folder. One audit is a snapshot, so tell the user how to check whether fixes worked: after fixes ship (give it 2 to 4 weeks), ask the same engines the same prompts the same way into `aeo/answers-<date>/`, run `score_answers.py aeo --answers aeo/answers-<date>`, fill its `recommended` lists, and compare `aeo/results-answers-<date>.json` with the old `results.json` (the old file isn't touched). Same prompts, same way of asking, or the comparison means nothing.
+Keep the original `aeo/` folder. After a change is published, repeat the exact questions on the same services in the same market. Save the new answers in a separate run, review them and compare against the original. Record what changed and what remains uncertain.
 
 ## Step 12: Wrap up
 

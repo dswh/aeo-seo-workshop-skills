@@ -165,4 +165,3 @@ When generating, follow these rules:
 - `references/schema-types.md` - full mapping of page type → schema type, with required vs recommended fields
 - `references/required-fields.md` - required fields per common type with examples
 - `references/templates/` - clean JSON-LD templates for the 12 most common types
-- `examples/article-with-faq.md` - full example of a multi-type page

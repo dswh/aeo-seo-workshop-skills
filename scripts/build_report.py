@@ -4,9 +4,9 @@ build_report.py  --  Convert a {Company}_analysis.md file into a styled, self-co
 
 Usage (from workshop root):
     python3 scripts/build_report.py \
-        "company docs/Gymshark/Gymshark_analysis.md" \
-        "company docs/Gymshark/Gymshark_report.html" \
-        "Gymshark" \
+        "company docs/{Company}/{Company}_analysis.md" \
+        "company docs/{Company}/{Company}_report.html" \
+        "{Company}" \
         "#1a1a1a"
 """
 

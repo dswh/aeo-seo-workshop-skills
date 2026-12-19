@@ -140,4 +140,3 @@ The skill orchestrates seven phases. Each phase has its own reference doc; load 
 - [`templates/query_generation_system_prompt.md`](templates/query_generation_system_prompt.md) - system prompt loaded by `scripts/generate_queries.py`
 - [`templates/metrics_analysis_system_prompt.md`](templates/metrics_analysis_system_prompt.md) - system prompt loaded by `scripts/analyze_response.py` (scoring mode)
 - [`templates/gap_optimization_system_prompt.md`](templates/gap_optimization_system_prompt.md) - system prompt loaded by `scripts/analyze_response.py` (gaps mode)
-- [`examples/sample-output-row.md`](examples/sample-output-row.md) - what one fully-scored row looks like end-to-end

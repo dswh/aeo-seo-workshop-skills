@@ -1,5 +1,16 @@
 # Choosing a workshop skill
 
+## First audit from the README
+
+Follow the four prompts in sequence. Stop after the requested step. Use only the chosen product and the current run. Keep client files in a fresh folder under `work/`, with an `aeo/` directory inside. Tell the learner where you saved it. Never overwrite an earlier run.
+
+1. **Research.** Read the product page and relevant pricing, help and competitor pages. Save the source links and separate confirmed facts from assumptions. Follow OpenAEO Step 0 for `aeo/brand.json`. Check browser access. Get approval before paid calls.
+2. **Search.** Draft five unbranded questions using AEO-01 guidance. Save only the chosen question as `p01` in `aeo/prompts.md`. Use SEO-01 to inspect the relevant page. Save organic Google links in order in `aeo/search.json` as a list of records with `query_id` set to `Q01`, `query_tested` set to the exact question, `engine` set to `Google Search` and `serp_results` as a list of objects with a `url` field.
+3. **Answers.** Use [OpenAEO](skills/openaeo/SKILL.md) for just that question. Open Google AI Mode and ChatGPT separately. Send only the exact question, without the brand brief. Save replies with their links under `aeo/answers/<engine>/p01.md` using `google-ai-mode` and `chatgpt`. If blocked, ask for the pasted result. Record missing coverage in notes and exclude it from scoring. Score, review recommendations in order and rescore. Never substitute a model simulation or a different search engine.
+4. **Decision.** Verify a claim. Use AEO-02 guidance for the page decision and SEO-03 or SEO-02 for the draft. Save it in `aeo/fixes/`. Follow the [report fields](skills/openaeo/references/report.md) and render `aeo/report.html`. Include the proposed wording, source, check and sample limits. Require at least one reviewed AI answer. Check the report, CSV and evidence links. Leave publishing to the user.
+
+Use the skills as guidance for this small audit. Run the full campaign or additional engines only on request.
+
 ### SEO (skills/)
 
 | Sub-skill | SKILL.md path | When to route here |
@@ -23,9 +34,9 @@
 
 ## The full workshop chain (when the user wants the whole pass)
 
-If the user asks for "the whole thing", "full SEO+AEO audit", "run the workshop", or anything implying multi-skill execution, follow this chain in order:
+Use this sequence when the user requests a full campaign.
 
-1. **Understand** - read `company docs/` (ICP, brand voice, product, marketing). Every sub-skill depends on these for voice and audience consistency.
+1. **Understand** - read the current brand’s materials if provided. Otherwise research the website and confirm the buyer and product.
 2. **Measure** - AEO-01 (AI visibility baseline) + SEO-01 (technical audit) + SEO-07 (GSC/GA4 reports) + SEO-08 (competitor authority).
 3. **Plan** - AEO-02 (turns AEO scorecard into recommendations) + SEO-05 (single planner: clusters all signals into briefs).
 4. **Ship** - SEO-02 (writes the article from a SEO-05 brief) → SEO-04 (schema) → SEO-03 (on-page polish for existing pages) → SEO-06 (internal links).

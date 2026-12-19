@@ -24,7 +24,7 @@ For each prompt the brand loses (a competitor recommended, the brand not, or nam
    - Does it say who it's not for, or where a competitor is better?
    - Is it dated, and is the date honest?
    - Is it a page about exactly this question, or a homepage trying to cover everything?
-4. Write one line per prompt: "Keystone wins p07 because its 'auth for next.js' page answers the question in the first line and lists pricing; we only have a general homepage."
+4. For each question, identify the winning page and cite a specific difference from the brand’s page. Label any explanation for the result as a hypothesis.
 
 ## 3. What ranks on Google for the same questions
 

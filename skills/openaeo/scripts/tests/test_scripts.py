@@ -1,4 +1,6 @@
 """Fixture checks for the three scripts. Run: python3 -I tests/test_scripts.py"""
+from functools import partial
+from pathlib import Path
 import http.server
 import json
 import os
@@ -42,7 +44,12 @@ for t in ["Googlebot", "Bingbot", "ChatGPT-User", "Claude-User", "Perplexity-Use
     assert t in sc.ROBOTS_TOKENS and t in sc.CRAWLER_UAS, t
 
 # 4. relative canonical resolved before comparing (served locally)
-os.chdir(os.path.join(HERE, "fixture", "site"))
+scratch = tempfile.TemporaryDirectory()
+site = Path(scratch.name) / "site"
+(site / "pricing").mkdir(parents=True)
+(site / "pricing/index.html").write_text(
+    '<html><head><link rel="canonical" href="/pricing"></head><body><p>'
+    + "text " * 120 + "</p></body></html>", encoding="utf-8")
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -50,17 +57,39 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Quiet)
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(site)))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{srv.server_address[1]}"
 rows, problems, _ = sc.crawl([base + "/pricing/"], 1)
 print("crawl problems:", problems)
 assert rows[0]["canonical"] == "/pricing" and not problems
 srv.shutdown()
+srv.server_close()
 print("site_check fixture checks passed")
 
 SCRIPTS = os.path.dirname(HERE)
-AEO = os.path.join(HERE, "fixture", "audit")
+AEO = Path(scratch.name) / "audit"
+answers = AEO / "answers" / "chatgpt"
+answers.mkdir(parents=True)
+(AEO / "brand.json").write_text(json.dumps({
+    "brand": "Lumen Auth", "aliases": ["Lumen"], "market": "UK",
+    "domain": "https://www.lumenauth.dev/", "sells": "SSO", "buyers": "teams",
+    "competitors": {"Keystone": {"domain": "https://keystone.io", "aliases": ["Keystone Auth"]},
+                    "Gatehouse": "gatehouse.co.uk"},
+    "not_confused_with": [{"name": "Lumen Technologies", "domain": "lumen.com", "terms": ["fiber", "telecom"]}],
+}))
+(AEO / "prompts.md").write_text("""| id | prompt | type | words |
+|---|---|---|---|
+| p01 | best API | best | category |
+| p02 | alternatives to Keystone | alternatives | category |
+| b01 | Lumen Auth | branded | |
+""")
+(answers / "b01.md").write_text("Lumen Auth https://lumenauth.dev")
+(answers / "p01.md").write_text(
+    "Keystone Auth and Lumen. Lumen sells fiber.\n"
+    "https://docs.keystone.io/start https://blog.lumenauth.dev/sso https://g2.com/x")
+(answers / "p02.md").write_text(
+    "Lumen runs a telecom network. Try Gatehouse.\n[gatehouse.co.uk] [docs.keystone.io/sso] (g2.com)")
 
 
 def run(*args):
@@ -98,3 +127,4 @@ assert onb["notConfusedWith"][0]["domain"] == "lumen.com"
 assert "bigger site" not in res.stderr  # gatehouse.co.uk is not a subdomain
 assert "unscored" in res.stderr and "alternatives to Keystone" in res.stderr
 print("jam_handoff fixture checks passed")
+scratch.cleanup()

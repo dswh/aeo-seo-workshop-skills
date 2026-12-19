@@ -1,6 +1,6 @@
 # Buyer-question answer pages
 
-The fastest measured lift in our records came from pages titled as the buyer's exact question. A messaging API startup went from 0% to about 13% of answers naming it in 18 days, and became the most cited site across its 50 tracked questions (details in [../case-studies/what-moved-after-shipping.md](../case-studies/what-moved-after-shipping.md)). This playbook is how to choose and write those pages.
+Choose a question from the current audit. Check whether the page answers it directly and supports its claims.
 
 ## Choose the questions
 

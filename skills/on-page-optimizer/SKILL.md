@@ -198,4 +198,3 @@ Drawn from the SERP common-entity list, with our current page's coverage:
 
 - `references/optimization-rubric.md` - how to score each gap (P0/P1/P2)
 - `references/title-meta-patterns.md` - proven title/meta patterns by intent
-- `examples/sample-plan.md` - a complete sample optimization plan

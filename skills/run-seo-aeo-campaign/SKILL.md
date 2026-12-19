@@ -17,8 +17,8 @@ End-to-end campaign orchestrator. Takes a company name and domain, runs every sk
 ## Inputs
 
 Required:
-- **Company name** - used as folder name and in filenames. Normalise to TitleCase with no spaces in filenames (e.g. "Gymshark", "SundayNatural").
-- **Domain / URL** - root domain or homepage URL (e.g. `https://www.gymshark.com`).
+- **Company name** - used as folder name and in filenames. Normalise to TitleCase with no spaces in filenames.
+- **Domain / URL** - root domain or homepage URL.
 
 Optional (pulled from company docs if available):
 - `company docs/{Company}/01-ICP.md` - persona and audience context
@@ -42,7 +42,7 @@ skills/content-creator/output/{slug}/
 skills/aeo-brand-visibility-analysis/output/{slug}/
 ```
 
-`{slug}` = company name lowercased, spaces replaced with hyphens (e.g. `gymshark`, `sunday-natural`).
+`{slug}` = company name lowercased, spaces replaced with hyphens.
 
 ---
 

@@ -8,7 +8,7 @@ Distilled from about a dozen developer-tool audits: connectivity, hosting, backe
 - **Claude names more tools.** It named the client most often in several devtool audits, partly because its answers list more products. Collect Claude's answers.
 - **Coding-agent questions are empty.** In our own audit, about 93% of answers to "my coding agent keeps picking the other library" named no vendor at all.
 - **The rival is often a stack, not a product.** "Postgres plus a server plus Redis plus WebSockets" beat a backend platform in job answers.
-- **Being famous for one thing hides the rest.** See [../case-studies/devtool-known-for-one-thing.md](../case-studies/devtool-known-for-one-thing.md).
+- Compare results for each product capability. A strong result for one use case can hide gaps in another.
 
 ## Checklist
 

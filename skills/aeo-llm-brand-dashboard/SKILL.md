@@ -1,12 +1,12 @@
 ---
 name: aeo-llm-brand-dashboard
-description: "Use when the user wants to generate a rich LLM Brand Presence Dashboard with donut charts, line charts, bar charts, heatmaps, and strategy/attribution callout annotations. Triggers on \"build the dashboard\", \"generate the visual dashboard\", \"create the brand dashboard with charts\", \"show brand presence with callouts\", \"refresh the dashboard\". Reads scored_rows.jsonl (optional -- falls back to demo data if missing), brand_profile.json, queries.json, and an optional strategy_events.json. Produces a self-contained HTML matching the reference llm_brand_presence_dashboard.html layout plus donut charts for share of voice, discovery role, and category presence."
+description: "Create a self-contained HTML dashboard from scored AEO-01 answers, a brand profile and questions. Compare runs, inspect citations and show verified strategy events."
 allowed-tools: Bash, Read, Write, Edit
 ---
 
 # AEO LLM Brand Dashboard
 
-Generates a rich, self-contained HTML dashboard from AEO run data. Matches the reference `llm_brand_presence_dashboard.html` design exactly and adds three donut charts. Works with or without Phase 3 data -- uses deterministic demo data when `scored_rows.jsonl` is absent so you can preview the layout before running queries.
+Build the dashboard only from the current brand’s scored answers.
 
 ## Chart types included
 
@@ -23,7 +23,6 @@ Generates a rich, self-contained HTML dashboard from AEO run data. Matches the r
 ## When to use
 
 - After Phase 3 runs and you want to visualize brand presence results
-- Before Phase 3, to preview the dashboard layout with demo data
 - When presenting brand visibility to a client or stakeholder
 - After adding historical runs to `runs/` and wanting a refreshed time-series view
 - When you want to annotate the dashboard with strategy milestones (LLMs.txt, schema, advertorials, etc.)
@@ -33,8 +32,6 @@ Generates a rich, self-contained HTML dashboard from AEO run data. Matches the r
 Required:
 - `output/brand_profile.json` (Phase 0/1)
 - `output/queries.json` (Phase 2)
-
-Optional (script falls back to demo data if absent):
 - `output/scored_rows.jsonl` (Phase 3 + Phase 4 scoring)
 
 Optional (enables callout pins and story annotations):
@@ -48,23 +45,14 @@ Optional (enables time-series heatmap and trend lines):
 ### 1. Verify required files exist
 
 ```bash
-ls output/brand_profile.json output/queries.json
+ls output/brand_profile.json output/queries.json output/scored_rows.jsonl
 ```
 
-If either is missing, stop. Brand profile requires Phase 0; queries.json requires Phase 2.
+If any input is missing or empty, stop and complete the corresponding phase.
 
 ### 2. (Optional) Create strategy_events.json for callout annotations
 
-If the client has run AEO interventions (LLMs.txt, schema markup, advertorials, content pushes), create a strategy events file so those dates appear as annotation pins on the line chart and heatmap:
-
-```json
-[
-  {"date": "Oct 20", "label": "LLMs.txt impl.", "color": "#6a994e", "row": 0},
-  {"date": "Nov 3",  "label": "Schema+FAQ",     "color": "#386641", "row": 1},
-  {"date": "Dec 1",  "label": "Content push",   "color": "#bc4749", "row": 2},
-  {"date": "Jan 12", "label": "BREAKOUT",        "color": "#2d6a4f", "row": 3}
-]
-```
+Only include changes confirmed by the client for this brand. Save a JSON array with one object per verified change. Omit the file when there are no confirmed events.
 
 Fields:
 - `date`: must exactly match a date label in the heatmap header row
@@ -93,12 +81,6 @@ python3 scripts/render_dashboard.py \
     --strategy-events output/strategy_events.json \
     --out output/brand_presence_dashboard.html
 ```
-
-When `scored_rows.jsonl` is absent the script prints:
-```
-WARNING: scored_rows.jsonl not found -- using demo data for preview
-```
-and generates 40 deterministic demo rows using `random.seed(42)`.
 
 ### 5. Verify the output
 
@@ -232,8 +214,8 @@ Use this file to annotate the line chart and heatmap with AEO intervention miles
 
 ## Common errors
 
-**"WARNING: scored_rows.jsonl not found -- using demo data"**
-Normal when previewing before Phase 3 runs. Replace with real data after running queries.
+**Missing or empty scored answers**
+Complete AEO-01 scoring for this brand before rendering.
 
 **Empty donut charts**
 The `discovery_role` or `share_of_voice_percentage` fields are null/missing in scored_rows.jsonl. Check that Phase 4 (analyze_response.py) populated these fields correctly.

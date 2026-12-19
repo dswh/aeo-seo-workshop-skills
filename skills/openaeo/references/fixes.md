@@ -1,6 +1,6 @@
 # Writing the fixes
 
-Draft into `aeo/fixes/`, one file per fix, named after the action (`01-vs-keystone-page.md`). Each file starts with: the action, the evidence row it comes from, the prompts it should move, and where it goes (URL or file path).
+Draft into `aeo/fixes/`, one file per fix, named after the action (`<number>-<action>.md`). Each file starts with: the action, the evidence row it comes from, the prompts it should move, and where it goes (URL or file path).
 
 ## Page types
 

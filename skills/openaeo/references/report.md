@@ -4,32 +4,16 @@
 - Build from reviewed `results.json`, `brand.json` and saved answers. Preserve original evidence privately. Use a sanitized working copy if answers contain personal details, secret links or credentials. Every embedded answer and captured link will travel with the HTML.
 - Use a short `report.json` in that directory to supply judgment. Write it for the buyer. Count only observations in the underlying records. Keep assumptions and unverified claims explicit.
 
-## Example structure
+## Report fields
 
-This fictional outline illustrates the format. Replace every example with a finding from the current audit. Omit unsupported sections.
-
-```json
-{
-  "scope": "Shift scheduling for US fitness studios",
-  "engines": ["sample_a", "sample_b"],
-  "labels": {"sample_a": "Example A", "sample_b": "Example B"},
-  "examples": [
-    {"id": "p02", "finding": "One answer linked to Lark’s guide but recommended Finch."}
-  ],
-  "actions": [
-    {
-      "action": "Put manager approval beside the shift swap instructions.",
-      "why": "The guide leaves a key purchase condition hard to find.",
-      "check": "Repeat the question and check whether each answer explains who must approve.",
-      "ids": ["p02"]
-    }
-  ],
-  "findings": [
-    {"title": "Approval is required", "text": "The product notes confirm that the duty manager decides.", "ids": ["p02"]}
-  ],
-  "notes": ["Fictional exercise. Two saved answers cover one question."]
-}
-```
+| Field | What to supply |
+| --- | --- |
+| `scope` | A short description of the product, buyer and market. |
+| `engines`, `labels` | A list of captured engine IDs and an optional map from ID to display name. |
+| `actions` | At least one object with `action`, `why`, `check` and a list of question `ids`. |
+| `examples` | Optional list of evidence from this run. Each item needs a question `id` and a short `finding`. |
+| `findings` | Optional list of objects with `title`, `text` and relevant question `ids`. |
+| `notes` | A list of limitations, missing results and collection conditions. |
 
 ## Editorial choices
 

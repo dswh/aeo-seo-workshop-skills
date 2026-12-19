@@ -129,4 +129,3 @@ You can also run skill 02 standalone (without skill 01) by passing a plain `--qu
 - [`references/action-types.md`](references/action-types.md) - when to choose each action_type and what each requires
 - [`references/seo-aeo-best-practices.md`](references/seo-aeo-best-practices.md) - the SEO + AEO rules the recommendations must follow
 - [`templates/content_recommendations_system_prompt.md`](templates/content_recommendations_system_prompt.md) - the system prompt loaded by `recommend_content.py`
-- [`examples/sample-recommendation-row.md`](examples/sample-recommendation-row.md) - one fully-worked recommendation across action types

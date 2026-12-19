@@ -147,4 +147,3 @@ Top-level fields: `broken_internal_links`, `redirect_chains`, `canonicals { dupl
 - `references/checklist.md` - full 40-item checklist of what to check (script-detectable + judgment items)
 - `references/severity-rubric.md` - how to assign P0/P1/P2
 - `references/fix-snippets.md` - copy-paste HTML/HTTP fixes for the 20 most common issues
-- `examples/sample-report.md` - a complete sample audit report for reference

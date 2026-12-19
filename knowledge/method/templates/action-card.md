@@ -2,7 +2,7 @@
 
 One file per action. If a field can't be filled from evidence, the action isn't ready.
 
-**Title** (imperative, specific): Publish a "<Brand> vs <Rival>" page with a per-seat price table
+**Title** (specific action)
 
 **Type**: new page | page edit | outreach | community | technical
 

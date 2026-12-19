@@ -13,8 +13,7 @@ Usage (from the skill root  skills/aeo-brand-visibility-analysis/):
         --strategy-events output/strategy_events.json \\
         --out      output/brand_presence_dashboard.html
 
-When scored_rows.jsonl is absent the script generates deterministic demo data
-so the dashboard can be previewed immediately.
+Scored answers from the current brand are required.
 
 Python 3.9+, stdlib only.
 """
@@ -23,7 +22,6 @@ import argparse
 import json
 import math
 import os
-import random
 import re
 import sys
 from collections import defaultdict
@@ -210,155 +208,6 @@ def load_gap_rows(path):
         }
     return out
 
-
-# ---------------------------------------------------------------------------
-# Demo time-series data: 25 biweekly dates telling the strategy story
-# Values mirror the reference dashboard narrative (baseline -> interventions -> breakout)
-# ---------------------------------------------------------------------------
-
-DEMO_DATES = [
-    "Jul 7", "Jul 21", "Aug 4", "Aug 18", "Sep 1",
-    "Sep 15", "Sep 29", "Oct 13", "Oct 27", "Nov 10",
-    "Nov 24", "Dec 8", "Dec 22", "Jan 5'26", "Jan 19'26",
-    "Feb 2'26", "Feb 16'26", "Mar 2'26", "Mar 16'26", "Mar 30'26",
-    "Apr 13'26", "Apr 27'26", "May 6'26",
-]
-
-# Presence % per date index for up to 10 brands (index 0 = main_brand)
-# Story: main_brand is a late mover, invisible for months, then executes
-# a three-phase AEO program and overtakes the incumbent by April
-DEMO_PRESENCE_CURVES = [
-    # main_brand: near-zero baseline, sharp climb from Nov onward
-    [1.2, 1.4, 1.1, 1.5, 1.3, 1.6, 1.4, 1.2, 1.5,
-     4.8, 7.3, 11.6, 14.2, 21.7, 24.0,
-     26.3, 27.8, 29.4, 31.1, 32.6, 34.0, 33.5, 34.8],
-    # comp_brand_1: entrenched leader, starts high, erodes slowly
-    [61.4, 60.8, 61.2, 60.5, 59.9, 60.3, 59.7, 58.6, 57.4,
-     56.2, 54.8, 52.1, 49.7, 46.3, 43.9,
-     41.2, 38.6, 36.1, 34.0, 32.5, 30.8, 30.2, 29.7],
-    # comp_brand_2: rising challenger, also investing in AEO
-    [14.6, 15.1, 15.8, 16.4, 17.0, 17.8, 18.5, 19.2, 20.0,
-     21.1, 22.4, 23.8, 25.4, 27.0, 28.6,
-     30.2, 31.9, 33.5, 35.2, 36.8, 37.4, 36.9, 37.5],
-    # comp_brand_3: volatile, spikes around product launches
-    [11.3, 10.9, 22.7, 11.4, 11.0, 10.8, 23.1, 11.2, 10.7,
-     11.5, 10.9, 22.4, 11.3, 11.0, 10.6,
-     10.9, 22.8, 11.1, 10.8, 10.5, 11.2, 10.7, 10.9],
-    # comp_brand_4: steady mid-tier, very slight decline
-    [17.2, 17.0, 16.8, 16.6, 16.4, 16.2, 16.0, 15.8, 15.5,
-     15.3, 15.0, 14.7, 14.4, 14.1, 13.8,
-     13.5, 13.2, 12.8, 12.5, 12.2, 11.9, 11.6, 11.3],
-    # comp_brand_5: declining, losing ground to AEO entrants
-    [13.8, 13.4, 13.0, 12.5, 12.1, 11.6, 11.1, 10.6, 10.1,
-     9.6, 9.0, 8.5, 7.9, 7.4, 6.8,
-     6.3, 5.8, 5.3, 4.9, 4.5, 4.1, 3.8, 3.6],
-    # comp_brand_6: small player, flat then fades
-    [8.9, 8.7, 8.5, 8.3, 8.1, 7.9, 7.7, 7.4, 7.2,
-     6.9, 6.7, 6.4, 6.1, 5.9, 5.6,
-     5.3, 5.1, 4.8, 4.5, 4.3, 4.0, 3.8, 3.6],
-    # comp_brand_7: niche, barely registers
-    [5.4, 5.2, 5.5, 5.1, 5.3, 5.0, 5.2, 4.9, 5.1,
-     4.8, 4.6, 4.4, 4.2, 4.0, 3.8,
-     3.6, 3.4, 3.2, 3.0, 2.8, 2.7, 2.5, 2.4],
-    # comp_brand_8: near-invisible, stable low
-    [3.1, 3.0, 3.2, 2.9, 3.1, 2.8, 3.0, 2.7, 2.9,
-     2.6, 2.5, 2.3, 2.2, 2.1, 2.0,
-     1.9, 1.8, 1.7, 1.6, 1.5, 1.5, 1.4, 1.4],
-    # comp_brand_9: trace presence only
-    [1.8, 1.7, 1.9, 1.6, 1.8, 1.5, 1.7, 1.4, 1.6,
-     1.4, 1.3, 1.2, 1.1, 1.0, 1.0,
-     0.9, 0.9, 0.8, 0.8, 0.7, 0.7, 0.7, 0.6],
-]
-
-DEMO_STRATEGY_EVENTS = [
-    {"date": "Oct 27",     "label": "llms.txt live",        "color": "#6a994e", "row": 0},
-    {"date": "Nov 10",     "label": "FAQ + schema deploy",  "color": "#386641", "row": 1},
-    {"date": "Nov 24",     "label": "Editorial push x4",    "color": "#bc4749", "row": 2},
-    {"date": "Dec 8",      "label": "AI cited: 3 outlets",  "color": "#9c6644", "row": 3},
-    {"date": "Jan 5'26",   "label": "BREAKOUT 21.7%",       "color": "#2d6a4f", "row": 0},
-    {"date": "Feb 16'26",  "label": "Perplexity #2 slot",   "color": "#6a994e", "row": 1},
-    {"date": "Apr 13'26",  "label": "Category leader",      "color": "#2d6a4f", "row": 2},
-]
-
-
-def generate_demo_runs(all_brands, queries_data):
-    """
-    Build synthetic historical runs for demo mode.
-    Returns list of (date_label, rows) matching the DEMO_DATES narrative.
-    Rows use brands_mentioned_list so compute_presence() produces the target values.
-    """
-    queries = queries_data.get("queries", [])
-    engines = ["llm_openai", "llm_gemini"]
-    n_rows = len(queries) * len(engines)
-    rng = random.Random(99)
-    runs = []
-    for date_idx, date_label in enumerate(DEMO_DATES):
-        rows = []
-        # Pre-compute how many rows each brand should appear in
-        brand_row_counts = {}
-        for b_idx, brand in enumerate(all_brands):
-            curve = DEMO_PRESENCE_CURVES[b_idx] if b_idx < len(DEMO_PRESENCE_CURVES) else [3.0] * 25
-            target_pct = curve[date_idx]
-            brand_row_counts[brand] = max(0, round(target_pct / 100 * n_rows))
-        # Assign brands to rows deterministically
-        row_brand_sets = [set() for _ in range(n_rows)]
-        for brand, count in brand_row_counts.items():
-            indices = list(range(n_rows))
-            rng.shuffle(indices)
-            for i in indices[:count]:
-                row_brand_sets[i].add(brand)
-        for row_idx, (q, eng) in enumerate([(q, e) for q in queries for e in engines]):
-            mentioned = list(row_brand_sets[row_idx])
-            is_tgt = all_brands[0] in mentioned
-            rows.append({
-                "query_id": q["id"],
-                "engine": eng,
-                "mentioned": set(mentioned),
-                "sov": rng.uniform(15, 45) if is_tgt else rng.uniform(0, 5),
-                "sentiment": rng.randint(5, 25) if is_tgt else rng.randint(-5, 10),
-                "positional_authority": rng.randint(55, 80) if is_tgt else rng.randint(20, 60),
-                "market_position": "challenger" if is_tgt else "leader",
-                "discovery_role": rng.choice(["recommended", "listed"]) if is_tgt else rng.choice(["listed", "cited", "absent"]),
-            })
-        runs.append((date_label, rows))
-    return runs
-
-
-def generate_demo_rows(brand_profile, queries_data, all_brands, is_target):
-    """
-    Generate reproducible demo rows when scored_rows.jsonl is absent.
-    Uses random.seed(42) for determinism.
-    """
-    rng = random.Random(42)
-    target_name = all_brands[0]
-    competitors = all_brands[1:]
-    engines = ["llm_openai", "llm_gemini"]
-    queries = queries_data.get("queries", [])
-    roles = ["recommended", "listed", "cited", "absent"]
-    rows = []
-    for q in queries:
-        for engine in engines:
-            # Decide mentions
-            mentioned = set()
-            # Target brand: 20-40% chance
-            if rng.random() < rng.uniform(0.20, 0.40):
-                mentioned.add(target_name)
-            # Competitors
-            for comp in competitors[:6]:
-                if rng.random() < rng.uniform(0.10, 0.55):
-                    mentioned.add(comp)
-            sov = rng.uniform(10, 50) if target_name in mentioned else 0
-            sentiment = rng.randint(-10, 30) if target_name in mentioned else 0
-            discovery = rng.choice(roles[:3]) if target_name in mentioned else "absent"
-            rows.append({
-                "query_id": q["id"],
-                "engine": engine,
-                "mentioned": mentioned,
-                "sov": sov,
-                "sentiment": float(sentiment),
-                "discovery_role": discovery,
-            })
-    return rows
 
 # ---------------------------------------------------------------------------
 # Metrics computation
@@ -639,7 +488,7 @@ def _extract_domain(url):
     except ValueError:
         return ""
     if not host:
-        # Bare host like "gymshark.com" - urlparse drops it into .path.
+        # Bare host like "brand.example" - urlparse drops it into .path.
         host = (url.split("/", 1)[0] or "").strip().lower()
     if host.startswith("www."):
         host = host[4:]
@@ -2305,17 +2154,13 @@ def build_single_run_series(rows, all_brands, target_name, colors):
     return dates, series
 
 
-def footer_html(brand_name, is_demo):
-    demo_note = (
-        '<br><strong>Note:</strong> Showing demo data. '
-        'Run Phase 3 and Phase 4 to populate with real scored responses.'
-    ) if is_demo else ""
+def footer_html(brand_name):
     return f"""<div class="footer">
       <div class="footer-title">Dashboard Description</div>
       <strong>Purpose:</strong> Review and improve {html_escape(brand_name)}'s brand visibility in the LLM environment.<br>
       <strong>Brand presence %:</strong> The share of (query, engine) rows in which the brand appears in the response. 100% means the brand appeared in every tested response.<br>
       <strong>Share of voice %:</strong> Proportion of sov_percentage attributable to each brand across all rows.<br>
-      <strong>Discovery role:</strong> recommended = named as a top choice; listed = included in a list; cited = referenced; absent = not mentioned.{demo_note}
+      <strong>Discovery role:</strong> recommended = named as a top choice; listed = included in a list; cited = referenced; absent = not mentioned.
     </div>"""
 
 
@@ -2466,7 +2311,6 @@ def build_html(
     queries_data,
     runs,             # list of (date_label, rows) for time-series
     strategy_events,
-    is_demo,
     today_label,
     target_domain=None,
     gap_index=None,
@@ -2608,21 +2452,21 @@ def build_html(
         ("Engines", str(len(engines))),
         ("Queries", str(len(queries))),
         ("Run date", today_label),
-        ("Data", "DEMO" if is_demo else "Live"),
+        ("Data", "Scored answers"),
     ])
 
     fb_category = render_filter_bar([
         ("Brand", target_name),
         ("Category", default_cat),
         ("Engines", str(len(engines))),
-        ("Data", "DEMO" if is_demo else "Live"),
+        ("Data", "Scored answers"),
     ])
 
     fb_keyword = render_filter_bar([
         ("Brand", target_name),
         ("Query", (default_query.get("query", "")[:60] + "...") if default_query else ""),
         ("Engines", str(len(engines))),
-        ("Data", "DEMO" if is_demo else "Live"),
+        ("Data", "Scored answers"),
     ])
 
     # Ranking tables: overview
@@ -2741,21 +2585,12 @@ def build_html(
     kw_chart_title_prefix = "% Presence by Brand (Query: " if single_run_mode else "% Presence Over Time (Query: "
 
     single_run_note = ""
-    if single_run_mode and not is_demo:
+    if single_run_mode:
         single_run_note = (
             '<div style="background:#f0f7f4;border-left:4px solid #2d6a4f;padding:10px 14px;'
             'font-size:10px;color:#2d6a4f;font-weight:600;margin-bottom:14px;">'
             'Single run - charts show brand ranking for this run. '
             'Save runs to <code>runs/YYYY-MM-DD/scored_rows.jsonl</code> over time to enable trend lines.'
-            '</div>'
-        )
-
-    demo_banner = ""
-    if is_demo:
-        demo_banner = (
-            '<div style="background:#fff8e8;border-left:4px solid #bc4749;padding:10px 14px;'
-            'font-size:10px;color:#bc4749;font-weight:700;margin-bottom:14px;">'
-            'DEMO DATA: scored_rows.jsonl not found. Run Phase 3 and Phase 4 to replace with real data.'
             '</div>'
         )
 
@@ -2784,7 +2619,6 @@ def build_html(
 
   <!-- TAB 1: OVERVIEW -->
   <div class="tab-content active" id="tab-overview">
-    {demo_banner}
     {single_run_note}
     {fb_overview}
 
@@ -2838,12 +2672,11 @@ def build_html(
 
     {heatmap_overview}
 
-    {footer_html(target_name, is_demo)}
+    {footer_html(target_name)}
   </div>
 
   <!-- TAB 2: BY CATEGORY -->
   <div class="tab-content" id="tab-category">
-    {demo_banner}
     {fb_category}
 
     <div class="three-col">
@@ -2873,12 +2706,11 @@ def build_html(
 
     {heatmap_category}
 
-    {footer_html(target_name, is_demo)}
+    {footer_html(target_name)}
   </div>
 
   <!-- TAB 3: BY KEYWORD -->
   <div class="tab-content" id="tab-keyword">
-    {demo_banner}
     {fb_keyword}
 
     <div class="three-col">
@@ -2895,12 +2727,11 @@ def build_html(
 
     {heatmap_keyword}
 
-    {footer_html(target_name, is_demo)}
+    {footer_html(target_name)}
   </div>
 
   <!-- TAB 4: QUERY BROWSER -->
   <div class="tab-content" id="tab-query">
-    {demo_banner}
     <div style="background:#f0f7f4;border-left:4px solid #2d6a4f;padding:10px 14px;font-size:10px;color:#2d6a4f;font-weight:600;margin-bottom:14px;">
       Pick any of the {len(qb_data["queries"])} queries to see exactly where {html_escape(target_name)} stands across all {len(qb_data["engines"])} AI engines for that specific question - what was cited, from where, and the brands that beat us.
     </div>
@@ -2967,7 +2798,7 @@ def build_html(
       </table>
     </div>
 
-    {footer_html(target_name, is_demo)}
+    {footer_html(target_name)}
   </div>
 
 </div>
@@ -3075,50 +2906,18 @@ def main():
         or ""
     )
 
-    # Load or generate scored rows
-    is_demo = False
     scored_path = Path(args.scored)
-    if scored_path.exists():
-        rows = load_scored_rows(str(scored_path), all_brands, is_target)
-        print(f"Loaded {len(rows)} rows from {scored_path}")
-    else:
-        print(f"WARNING: scored_rows.jsonl not found at {scored_path} -- using demo data for preview", file=sys.stderr)
-        # Replace real brand names with generic placeholders for demo mode
-        n_comps = len(all_brands) - 1
-        demo_target = "main_brand"
-        demo_competitors = [f"comp_brand_{i+1}" for i in range(n_comps)]
-        demo_all_brands = [demo_target] + demo_competitors
-        demo_colors = {demo_target: TARGET_COLOR}
-        for i, comp in enumerate(demo_competitors):
-            demo_colors[comp] = COMP_COLORS[i % len(COMP_COLORS)]
-        def demo_is_target(name_str):
-            return name_str.lower() == demo_target.lower()
-        # Remap real brand names in generated rows to generic names
-        brand_remap = {b.lower(): demo_all_brands[i] for i, b in enumerate(all_brands)}
-        rows_real = generate_demo_rows(brand_profile, queries_data, all_brands, is_target)
-        rows = []
-        for r in rows_real:
-            new_r = dict(r)
-            new_r["brands_mentioned_list"] = [
-                brand_remap.get(b.lower(), b) for b in r.get("brands_mentioned_list", [])
-            ]
-            rows.append(new_r)
-        target_name = demo_target
-        all_brands = demo_all_brands
-        colors = demo_colors
-        is_target = demo_is_target
-        is_demo = True
-        print(f"Generated {len(rows)} demo rows.")
+    if not scored_path.is_file():
+        sys.exit(f"Missing scored answers at {scored_path}. Complete AEO-01 scoring first.")
+    rows = load_scored_rows(str(scored_path), all_brands, is_target)
+    if not rows:
+        sys.exit(f"No scored answers in {scored_path}. Complete AEO-01 scoring first.")
+    print(f"Loaded {len(rows)} rows from {scored_path}")
 
     # Load historical runs for time-series
     runs = load_historical_runs(args.runs_dir, all_brands, is_target)
     if runs:
         print(f"Loaded {len(runs)} historical run(s) from {args.runs_dir}")
-
-    # In demo mode: inject synthetic historical runs and strategy events
-    if is_demo and not runs:
-        runs = generate_demo_runs(all_brands, queries_data)
-        print(f"Generated {len(runs)} demo historical run(s) for time-series.")
 
     # Load strategy events (optional)
     strategy_events = None
@@ -3129,11 +2928,6 @@ def main():
             print(f"Loaded {len(strategy_events)} strategy event(s).")
         except Exception as e:
             print(f"WARNING: could not load strategy_events.json: {e}", file=sys.stderr)
-
-    # In demo mode: inject demo strategy events if none provided
-    if is_demo and strategy_events is None:
-        strategy_events = DEMO_STRATEGY_EVENTS
-        print(f"Using {len(strategy_events)} demo strategy events.")
 
     today_label = date.today().strftime("%b %-d'%y") if sys.platform != "win32" else date.today().strftime("%b %d'%y").lstrip("0")
 
@@ -3151,7 +2945,6 @@ def main():
         queries_data=queries_data,
         runs=runs,
         strategy_events=strategy_events,
-        is_demo=is_demo,
         today_label=today_label,
         target_domain=target_domain,
         gap_index=gap_index,

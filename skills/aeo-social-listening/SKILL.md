@@ -133,4 +133,3 @@ Skill 03 (this - social listening) → off-site engagement queue (weekly CSV + P
 - [`references/safety-guardrails.md`](references/safety-guardrails.md) - what the classifier must never recommend
 - [`templates/discovery_plan_prompt.md`](templates/discovery_plan_prompt.md) - system prompt loaded by `plan_discovery.py`
 - [`templates/relevance_classification_prompt.md`](templates/relevance_classification_prompt.md) - system prompt loaded by `classify_results.py`
-- [`examples/sample-row.md`](examples/sample-row.md) - fully-worked example rows across categories

@@ -189,4 +189,3 @@ When generating anchor text, follow these rules:
 
 - `references/anchor-text-rules.md` - full anchor text best practices with examples
 - `references/link-equity-101.md` - primer on how internal linking distributes authority
-- `examples/sample-plan.md` - a complete sample plan

@@ -1,6 +1,0 @@
-{
-  "brand_name": "Lark",
-  "url": "https://lark.example",
-  "one_liner": "A fictional shift planner for independent fitness studios in the US.",
-  "competitors": {"direct": ["Finch", "Wren"], "indirect": ["Sparrow"]}
-}

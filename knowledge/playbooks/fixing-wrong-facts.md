@@ -48,7 +48,7 @@ Engines recrawl at different speeds. Re-ask the same questions after two to four
 
 ## Name collisions
 
-If another company shares your name, see [../case-studies/name-collisions.md](../case-studies/name-collisions.md). In short: say who you are not, in plain words, on a page engines read; use the full name; add Organization schema with `sameAs`.
+If another company shares the name, check the domain and product before counting the mention. Record ambiguous references separately.
 
 ## Regulated claims
 
